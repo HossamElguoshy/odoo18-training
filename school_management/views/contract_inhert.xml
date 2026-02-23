@@ -1,0 +1,27 @@
+
+<odoo>
+    <data>
+
+        <record id="contract_form_inherit" model="ir.ui.view">
+            <field name="name">view_contract_form</field>
+            <field name="model">hr.contract</field>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+            <field name="priority" eval="8"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//div[@name='wage']" position="after">
+                    <div class="o_row mw-50" name="housing_allowance_block">
+                        <label for="housing_allowance"/>
+                        <field name="housing_allowance" class="oe_inline o_hr_narrow_field"/>
+                        <div class="mb-3">/ month</div>
+                    </div>
+                </xpath>
+
+
+
+
+
+            </field>
+        </record>
+    </data>
+</odoo>

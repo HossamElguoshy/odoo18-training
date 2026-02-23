@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+
+        <record  id="student_report"  model="ir.actions.report">
+        <field name="name">student Report</field>
+        <field name="model">student</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">school_management.student_report_template</field>
+        <field name="binding_model_id" ref="model_student"/>
+        <field name="binding_type">report</field>
+
+
+
+        </record>
+
+
+
+        <template id="student_report_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+
+                            <h1 style="font-family:BitcountGridDoubleInk;">Mostafa Hossam</h1>
+
+                        </div>
+                        <br/>
+                        <table class="table table-striped table-hover">
+                          <caption>Skills</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col">#</th>
+                              <th scope="col">Name</th>
+                              <th scope="col">Progress</th>
+
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <t t-foreach="doc.skills_ids"  t-as="skill">
+                                <tr>
+                                  <th ><t t-esc="skill_index + 1 "/></th>
+                                  <t t-if=""></t>
+                                  <td> <span t-field="skill.name" /> </td>
+                                  <td> <span t-field="skill.progress" /> </td>
+
+                                </tr>
+                            </t>
+
+
+
+                          </tbody>
+                        </table>
+                        <h1>all tracks</h1>
+                        <table class="table table-striped table-hover">
+                          <caption>Skills</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col">#</th>
+                              <th scope="col">title</th>
+                              <th scope="col">description</th>
+
+                            </tr>
+                          </thead>
+                          <tbody>
+                              <t t-set="tracks" t-value="request.env['track'].search([])"/>
+                            <t t-foreach="tracks"  t-as="track">
+                                <tr>
+                                  <th ><t t-esc="track_index + 1 "/></th>
+                               <t t-if="doc.track_id.title==track.title">
+                                   <td style="color:red;"> <span t-field="track.title" /> </td>
+
+                               </t>
+                               <t t-else="">
+                                    <td> <span t-field="track.title" /> </td>
+
+                               </t>
+                                  <td> <span t-field="track.description" /> </td>
+
+                                </tr>
+                            </t>
+
+
+
+                          </tbody>
+                        </table>
+
+                    </t>
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>

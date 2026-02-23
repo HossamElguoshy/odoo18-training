@@ -1,0 +1,52 @@
+
+<odoo>
+
+
+        <record id="doctor_specialty_form_view" model="ir.ui.view">
+            <field name="name">doctor_specialty_form</field>
+            <field name="model">doctor.specialty</field>
+            <field name="arch" type="xml">
+                <form string="specialty_form">
+                    <sheet>
+
+                        <group>
+                            <group>
+                                <field name="name"/>
+                            </group>
+                            <group>
+                                <field name="description"/>
+
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="doctor_specialty_tree_view" model="ir.ui.view">
+            <field name="name">doctor_specialty_tree</field>
+            <field name="model">doctor.specialty</field>
+            <field name="arch" type="xml">
+                <list string="doctor speciality">
+                    <field name="name"/>
+                    <field name="description"/>
+
+                </list>
+            </field>
+        </record>
+
+
+
+        <record id="specialty_act_window" model="ir.actions.act_window">
+            <field name="name">Specialty</field>
+
+            <field name="res_model">doctor.specialty</field>
+
+            <field name="view_mode">list,form</field>
+
+        </record>
+
+        <menuitem name="Doctor Specialty" id="specialty_menu" parent="root_doctor_menu" action="specialty_act_window"/>
+
+
+</odoo>

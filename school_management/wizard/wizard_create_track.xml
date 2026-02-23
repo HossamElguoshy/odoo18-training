@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+         <record id="wizard_create_track_form_view" model="ir.ui.view">
+            <field name="name">wizard_create_track form</field>
+            <field name="model">wizard.create.track</field>
+            <field name="arch" type="xml">
+                <form string="wizard_create_track">
+                    <sheet>
+
+                        <group>
+                            <field name="title" />
+
+                        </group>
+                        <group>
+                            <field name="description"/>
+                        </group>
+                        <footer>
+                        <button string="create" type="object" name="action_create_track_wizard" class="btn btn-primary"/>
+                        <button string="Cancel" special="cancel" class="btn btn-secondary"/>
+                       </footer>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="wizard_create_track_act_window" model="ir.actions.act_window">
+            <field name="name">wizard_create_track</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">wizard.create.track</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+
+        </record>
+
+
+    </data>
+</odoo>

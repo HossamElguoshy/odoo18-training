@@ -1,0 +1,9 @@
+<odoo>
+  <menuitem id="menu_school_root" name="School" sequence="10"/>
+  <menuitem id="menu_school_management" name="Management" parent="menu_school_root"/>
+  <menuitem id="menu_school_students" name="Students" parent="menu_school_management"/>
+  <menuitem id="menu_school_teachers" name="Teachers" parent="menu_school_management"/>
+  <menuitem id="menu_school_classes" name="Classes" parent="menu_school_management"/>
+  <menuitem id="menu_school_enrollments" name="Enrollments" parent="menu_school_management"/>
+  <menuitem id="menu_school_attendance" name="Attendance" parent="menu_school_management"/>
+</odoo>

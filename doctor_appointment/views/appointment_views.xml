@@ -1,0 +1,86 @@
+
+<odoo>
+
+
+        <record id="doctor_appointment_form_view" model="ir.ui.view">
+            <field name="name">doctor_appointment_form</field>
+            <field name="model">doctor.appointment</field>
+            <field name="arch" type="xml">
+                <form string="appointment_form">
+                     <header>
+                        <button type="object" name="action_draft"  string="Draft"
+                            class="oe_highlight"
+                            invisible="state != 'cancelled'" />
+                        <button type="object" name="action_confirmed" string="Confirmed"
+                            invisible="state != 'Draft'" />
+                        <button type="object" name="action_done" string="Done"
+                            class="oe_highlight"
+                            invisible="state != 'confirmed'" />
+
+                         <button type="object" name="action_cancelled" string="Cancelled"
+                            class="oe_highlight"
+                            invisible="state != 'done'" />
+
+                        <field name="state" widget="statusbar"  options="{'clickable': '1'}"  />
+                    </header>
+
+
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="reference"/>
+                            </h1>
+                            <label for="patient_id"/>
+                            <h1>
+                                <field name="patient_id" placeholder="Patient"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="doctor_id"/>
+                                <field name="appointment_datetime"/>
+                                <field name="time_slot"/>
+
+                            </group>
+                            <group>
+                                <field name="duration"/>
+                                <field name="price"/>
+                                <field name="invoice_id"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="doctor_appointment_tree_view" model="ir.ui.view">
+            <field name="name">doctor_appointment_tree</field>
+            <field name="model">doctor.appointment</field>
+            <field name="arch" type="xml">
+                <list string="ModelTitle">
+                    <field name="name"/>
+                    <field name="patient_id"/>
+                    <field name="doctor_id"/>
+                    <field name="appointment_datetime"/>
+                    <field name="price"/>
+                    <field name="time_slot"/>
+                </list>
+            </field>
+        </record>
+
+
+
+        <record id="appointment_act_window" model="ir.actions.act_window">
+            <field name="name">Appointment</field>
+
+            <field name="res_model">doctor.appointment</field>
+
+            <field name="view_mode">list,form</field>
+
+        </record>
+
+        <menuitem name="Appointment" id="appointment_menu" parent="root_doctor_menu" action="appointment_act_window"/>
+
+
+</odoo>

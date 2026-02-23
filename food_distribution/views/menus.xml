@@ -1,0 +1,10 @@
+
+<odoo>
+
+
+        <menuitem name="Food Distribution" id="root_food_menu" />
+
+
+
+
+</odoo>

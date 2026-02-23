@@ -1,0 +1,58 @@
+
+<odoo>
+
+
+        <record id="doctor_schedule_form_view" model="ir.ui.view">
+            <field name="name">doctor_schedule_form</field>
+            <field name="model">doctor.schedule</field>
+            <field name="arch" type="xml">
+                <form string="schedule_form">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="doctor_id"/>
+                            <h1>
+                                <field name="doctor_id" placeholder="Doctor"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="day_of_week"/>
+                            </group>
+                            <group>
+                                <field name="start_time"/>
+                                <field name="end_time"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="doctor_schedule_tree_view" model="ir.ui.view">
+            <field name="name">doctor_schedule_tree</field>
+            <field name="model">doctor.schedule</field>
+            <field name="arch" type="xml">
+                <list string="ModelTitle">
+                    <field name="doctor_id"/>
+                    <field name="day_of_week"/>
+                    <field name="start_time"/>
+                    <field name="end_time"/>
+                </list>
+            </field>
+        </record>
+
+
+
+        <record id="schedule_act_window" model="ir.actions.act_window">
+            <field name="name">schedule</field>
+
+            <field name="res_model">doctor.schedule</field>
+
+            <field name="view_mode">list,form</field>
+
+        </record>
+
+        <menuitem name="Doctor Schedule" id="schedule_menu" parent="root_doctor_menu" action="schedule_act_window"/>
+
+
+</odoo>

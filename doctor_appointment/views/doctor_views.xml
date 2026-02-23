@@ -1,0 +1,78 @@
+
+<odoo>
+
+
+        <record id="doctor_form_view" model="ir.ui.view">
+            <field name="name">doctor.form</field>
+            <field name="model">doctor.doctor</field>
+            <field name="arch" type="xml">
+                <form string="doctor_form">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="partner_id"/>
+                                <field name="specialty_id"/>
+                            </group>
+                            <group>
+                                <field name="user_id"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Schedules">
+                                <field name="schedule_ids">
+                                    <list editable="bottom">
+                                        <field name="day_of_week"/>
+                                        <field name="start_time"/>
+                                        <field name="end_time"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Appointments">
+                                <field name="appointment_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="patient_id"/>
+                                        <field name="appointment_datetime"/>
+                                        <field name="state"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="doctor_tree_view" model="ir.ui.view">
+            <field name="name">doctor.list</field>
+            <field name="model">doctor.doctor</field>
+            <field name="arch" type="xml">
+                <list string="doctor_list">
+                    <field name="name"/>
+
+                    <field name="specialty_id"/>
+                </list>
+            </field>
+        </record>
+
+
+
+        <record id="doctor_act_window" model="ir.actions.act_window">
+            <field name="name">doctor_Action</field>
+
+            <field name="res_model">doctor.doctor</field>
+
+            <field name="view_mode">list,form</field>
+
+        </record>
+
+        <menuitem name="Doctor" id="doctor_menu" parent="root_doctor_menu" action="doctor_act_window"/>
+
+
+</odoo>

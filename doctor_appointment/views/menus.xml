@@ -1,0 +1,10 @@
+
+<odoo>
+
+
+        <menuitem name="Doctor Appointment" id="root_doctor_menu" />
+
+
+
+
+</odoo>

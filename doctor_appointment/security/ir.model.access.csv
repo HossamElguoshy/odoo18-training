@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_doctor_doctor,access_doctor_doctor,model_doctor_doctor,base.group_user,1,1,1,1
+access_doctor_schedule,access_doctor_schedule,model_doctor_schedule,base.group_user,1,1,1,1
+access_doctor_appointment,access_doctor_appointment,model_doctor_appointment,base.group_user,1,1,1,1
+access_doctor_specialty,access_doctor_specialty,model_doctor_specialty,base.group_user,1,1,1,1
+
